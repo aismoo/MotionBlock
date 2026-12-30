@@ -22,12 +22,15 @@ jobs:
           git sparse-checkout set iPhoneOS16.5.sdk
           mkdir -p "$THEOS/sdks"
           cp -R iPhoneOS16.5.sdk "$THEOS/sdks/"
+      - name: Install ldid
+        run: brew install ldid || echo "brew ldid failed"
       - name: Build MotionBlock
         run: |
           cd "$GITHUB_WORKSPACE"
-          make || { echo RETRY_WITHOUT_MODULES; sed -i '' 's/-fmodules//g' Makefile; make; }
-          find .theos -name '*.dylib' -exec file {} \;
+          { make 2>&1 || { echo RETRY_WITHOUT_MODULES; sed -i '' 's/-fmodules//g' Makefile; make 2>&1; }; } | tee build.log
+          find .theos -name '*.dylib' -exec file {} ';' | tee -a build.log || true
       - name: Stage artifacts
+        if: success()
         run: |
           cd "$GITHUB_WORKSPACE"
           mkdir -p dist
@@ -35,15 +38,18 @@ jobs:
           for d in $(find .theos -name 'MotionBlock.dylib'); do
             if file "$d" | grep -q '2 architectures'; then FAT="$d"; fi
           done
-          if [ -z "$FAT" ]; then echo NO_FAT_DYLIB; find .theos -name '*.dylib' -exec file {} \;; exit 1; fi
+          if [ -z "$FAT" ]; then echo NO_FAT_DYLIB; find .theos -name '*.dylib' -exec file {} ';'; exit 1; fi
           cp "$FAT" dist/MotionBlock.dylib
           base64 < dist/MotionBlock.dylib > dist/MotionBlock.dylib.b64
           ls -la dist
       - name: Commit artifacts
+        if: always()
         run: |
           cd "$GITHUB_WORKSPACE"
+          mkdir -p dist
+          cp -f build.log dist/build.log 2>/dev/null || true
           git config user.name "motionblock-bot"
           git config user.email "motionblock-bot@users.noreply.github.com"
           git add dist
-          git commit -m "build: MotionBlock.dylib (fat arm64+arm64e)"
+          git commit -m "build: MotionBlock artifacts (log included)" || echo "nothing to commit"
           git push
