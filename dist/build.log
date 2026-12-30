@@ -1,0 +1,37 @@
+[0;36m==> [1;36mNotice:[m Build may be slow as Theos isn’t using all available CPU cores on this computer. Consider upgrading GNU Make: https://theos.dev/docs/parallel-building
+[1;31m> [1;3;39mMaking all for library MotionBlock…[m
+[0;32m==> [1;39mCompiling Sources/MBEntry.m (arm64)…[m
+[0;32m==> [1;39mCompiling Sources/MBHookManager.m (arm64)…[m
+[0;32m==> [1;39mCompiling Sources/MBLogger.m (arm64)…[m
+[0;32m==> [1;39mCompiling Sources/MBMotionData.m (arm64)…[m
+[0;32m==> [1;39mCompiling Sources/MBMotionManager.m (arm64)…[m
+[0;32m==> [1;39mCompiling Sources/MBShakeHook.m (arm64)…[m
+[0;32m==> [1;39mCompiling Tests/AccelerometerTest.m (arm64)…[m
+[0;32m==> [1;39mCompiling Tests/DeviceMotionTest.m (arm64)…[m
+[0;32m==> [1;39mCompiling Tests/GyroscopeTest.m (arm64)…[m
+[0;32m==> [1;39mCompiling Tests/MBSelfTest.m (arm64)…[m
+[0;33m==> [1;39mLinking library MotionBlock (arm64)…[m
+ld: warning: -multiply_defined is obsolete
+[0;34m==> [1;39mGenerating debug symbols for MotionBlock…[m
+[0;32m==> [1;39mCompiling Sources/MBEntry.m (arm64e)…[m
+[0;32m==> [1;39mCompiling Sources/MBHookManager.m (arm64e)…[m
+[0;32m==> [1;39mCompiling Sources/MBLogger.m (arm64e)…[m
+[0;32m==> [1;39mCompiling Sources/MBMotionData.m (arm64e)…[m
+[0;32m==> [1;39mCompiling Sources/MBMotionManager.m (arm64e)…[m
+[0;32m==> [1;39mCompiling Sources/MBShakeHook.m (arm64e)…[m
+[0;32m==> [1;39mCompiling Tests/AccelerometerTest.m (arm64e)…[m
+[0;32m==> [1;39mCompiling Tests/DeviceMotionTest.m (arm64e)…[m
+[0;32m==> [1;39mCompiling Tests/GyroscopeTest.m (arm64e)…[m
+[0;32m==> [1;39mCompiling Tests/MBSelfTest.m (arm64e)…[m
+[0;33m==> [1;39mLinking library MotionBlock (arm64e)…[m
+ld: warning: -multiply_defined is obsolete
+[0;34m==> [1;39mGenerating debug symbols for MotionBlock…[m
+[0;34m==> [1;39mMerging library MotionBlock…[m
+[0;34m==> [1;39mSigning MotionBlock…[m
+.theos/obj/debug/MotionBlock.dylib: Mach-O universal binary with 2 architectures: [arm64:Mach-O 64-bit dynamically linked shared library arm64] [arm64e:Mach-O 64-bit dynamically linked shared library arm64e]
+.theos/obj/debug/MotionBlock.dylib (for architecture arm64):	Mach-O 64-bit dynamically linked shared library arm64
+.theos/obj/debug/MotionBlock.dylib (for architecture arm64e):	Mach-O 64-bit dynamically linked shared library arm64e
+.theos/obj/debug/arm64e/MotionBlock.dylib.dSYM/Contents/Resources/DWARF/MotionBlock.dylib: Mach-O 64-bit dSYM companion file arm64e
+.theos/obj/debug/arm64e/MotionBlock.dylib: Mach-O 64-bit dynamically linked shared library arm64e
+.theos/obj/debug/arm64/MotionBlock.dylib.dSYM/Contents/Resources/DWARF/MotionBlock.dylib: Mach-O 64-bit dSYM companion file arm64
+.theos/obj/debug/arm64/MotionBlock.dylib: Mach-O 64-bit dynamically linked shared library arm64
