@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>MBBundleIdentifier</key>
+	<string>io.github.motionblock.tweak</string>
+	<key>MBVersion</key>
+	<string>1.0</string>
+	<key>MBMinimumOSVersion</key>
+	<string>15.0</string>
+	<key>MBVerboseEnv</key>
+	<string>MOTIONBLOCK_VERBOSE</string>
+	<key>MBSelfTestEnv</key>
+	<string>MOTIONBLOCK_SELFTEST</string>
+	<key>MBDescription</key>
+	<string>MotionBlock: CoreMotion 恒定零值 + 摇一摇拦截。环境变量 MOTIONBLOCK_VERBOSE=1 输出详细日志，MOTIONBLOCK_SELFTEST=1 启动自检（T02-T09 程序化部分）。</string>
+</dict>
+</plist>

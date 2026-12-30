@@ -1,0 +1,9 @@
+Package: io.github.motionblock.tweak
+Name: MotionBlock
+Version: 1.0
+Architecture: iphoneos-arm
+Description: 阻止第三方 App 读取真实运动数据（恒定零值）并拦截摇一摇事件。面向 TrollStore + TrollFools 逐 App 注入。
+Maintainer: MotionBlock
+Author: MotionBlock
+Section: Tweaks
+Depends: firmware (>= 15.0)
